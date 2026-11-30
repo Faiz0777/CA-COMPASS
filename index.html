@@ -400,6 +400,12 @@
         <span class="font-bold text-indigo-600 dark:text-indigo-400 mono" id="headerCountdownDays">-- Days</span>
       </div>
 
+      <!-- Developer Mode Quick Badge (Visible only when unlocked via 01-01-2000) -->
+      <button type="button" id="headerDevModeBtn" class="hidden items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-bold rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-400/40 hover:bg-amber-500/25 transition" title="Open Developer Mode Console">
+        <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+        <span>DEV</span>
+      </button>
+
       <!-- Quick Study Timer / Pomodoro Launcher -->
       <button id="headerTimerBtn" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs font-semibold rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition min-h-[36px]">
         <svg class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -615,6 +621,7 @@
                 </div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Stay Focused, Clear Both Groups!</h2>
                 <p class="text-indigo-100 text-sm max-w-xl mt-1">Organize your daily study schedule, monitor chapter completion with two-way sync, and conquer the ICAI curriculum.</p>
+                <p id="betaMotivationQuote" class="hidden mt-2 text-xs italic text-amber-200/95 bg-white/10 inline-block px-3 py-1 rounded-lg border border-white/15"></p>
               </div>
 
               <div class="flex items-center gap-4 bg-white/10 backdrop-blur-md p-4 rounded-xl border border-white/15">
@@ -730,7 +737,10 @@
                   <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Target Exam</span>
                   <button id="dashChangeExamBtn" class="text-[11px] text-slate-500 hover:text-brand-600 underline">Change</button>
                 </div>
+                <div class="flex flex-wrap items-center gap-2">
                 <h3 id="dashExamTitle" class="text-base font-bold text-slate-900 dark:text-white">CA Intermediate Jan 2027</h3>
+                <span id="betaExamUrgencyBadge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">On Track</span>
+              </div>
                 <p class="text-xs text-slate-500 dark:text-slate-400" id="dashExamDateText">Target Date: 2 Jan 2027</p>
               </div>
               <div class="mt-3 flex items-center justify-around bg-white dark:bg-slate-700/60 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-600">
@@ -2169,6 +2179,9 @@
         <button id="timerLogBtn" class="px-4 py-2.5 rounded-xl font-semibold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
           Log Session
         </button>
+        <button type="button" id="betaBreathingResetBtn" class="hidden w-full mt-2 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 text-xs font-bold hover:bg-teal-100 dark:hover:bg-teal-900/50 transition">
+          <i class="fa-solid fa-lungs mr-1.5" aria-hidden="true"></i><span id="betaBreathingLabel">Beta: Start 4-7-8 Calm Focus Reset</span>
+        </button>
         <button type="button" id="enterAdvancedFocusModeBtn" class="w-full mt-2 py-2 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 transition">
           <i class="fa-solid fa-spa mr-1.5" aria-hidden="true"></i>Enter Distraction-Free Focus Mode
         </button>
@@ -2523,6 +2536,138 @@
     </div>
   </div>
 
+  <!-- ========================================== -->
+  <!-- MODAL: DEVELOPER MODE CONSOLE (UNLOCKED VIA 01-01-2000) -->
+  <!-- ========================================== -->
+  <div id="developerModeModal" role="dialog" aria-modal="true" aria-labelledby="devModeModalTitle" class="fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white dark:bg-slate-800 rounded-t-3xl sm:rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto px-6 pb-6 pt-0 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5">
+      <div class="flex items-center justify-between pt-6 pb-3 -mx-6 px-6 border-b border-slate-100 dark:border-slate-700 sticky top-0 bg-white dark:bg-slate-800 z-20 rounded-t-3xl">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h3 id="devModeModalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">Developer Mode Console</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Animation tester, streak controls, Beta early access &amp; diagnostics</p>
+          </div>
+        </div>
+        <button type="button" id="closeDevModeModalBtn" aria-label="Close Developer Mode" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- 1. Streak Controller -->
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Streak Controls</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Adjust current study streak for testing without altering real session logs.</p>
+          </div>
+          <div class="text-right">
+            <span id="devCurrentStreakDisplay" class="text-xl font-black text-orange-500 mono">0 Days</span>
+            <span id="devStreakOffsetLabel" class="block text-[11px] text-slate-400 mono">Offset: 0</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="devStreakDecBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <i class="fa-solid fa-minus mr-1" aria-hidden="true"></i>Decrease Streak
+          </button>
+          <button type="button" id="devStreakIncBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white transition">
+            <i class="fa-solid fa-plus mr-1" aria-hidden="true"></i>Increase Streak
+          </button>
+          <button type="button" id="devStreakResetBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
+            Reset Offset
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Test Run All Animations -->
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 space-y-3">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">Test Run Animations</h4>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button type="button" id="devAnimStreakAddBtn" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-amber-400 text-xs font-semibold text-slate-800 dark:text-slate-200 transition text-left">
+            <i class="fa-solid fa-fire text-amber-500 mr-1.5" aria-hidden="true"></i>Streak Added
+          </button>
+          <button type="button" id="devAnimStreakFailBtn" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-400 text-xs font-semibold text-slate-800 dark:text-slate-200 transition text-left">
+            <i class="fa-solid fa-wind text-slate-500 mr-1.5" aria-hidden="true"></i>Streak Fail
+          </button>
+          <button type="button" id="devAnimThemeBtn" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 text-xs font-semibold text-slate-800 dark:text-slate-200 transition text-left">
+            <i class="fa-solid fa-circle-half-stroke text-indigo-500 mr-1.5" aria-hidden="true"></i>Theme Slide
+          </button>
+          <button type="button" id="devAnimConfettiBtn" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-xs font-semibold text-slate-800 dark:text-slate-200 transition text-left">
+            <i class="fa-solid fa-wand-magic-sparkles text-emerald-500 mr-1.5" aria-hidden="true"></i>Confetti Burst
+          </button>
+          <button type="button" id="devAnimSuccessBtn" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-xs font-semibold text-slate-800 dark:text-slate-200 transition text-left">
+            <i class="fa-solid fa-circle-check text-emerald-500 mr-1.5" aria-hidden="true"></i>Success Banner
+          </button>
+          <button type="button" id="devAnimDailyHelpBtn" class="p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-brand-400 text-xs font-semibold text-slate-800 dark:text-slate-200 transition text-left">
+            <i class="fa-solid fa-hand-sparkles text-brand-500 mr-1.5" aria-hidden="true"></i>Daily Assistant
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Early Access (Beta) Features & Feature Testers -->
+      <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/60 space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-800 dark:text-indigo-300">Early Access (Beta) &amp; Feature Testers</h4>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[11px] font-bold">BETA</span>
+        </div>
+        <div class="space-y-2 text-xs">
+          <label class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <div>
+              <div class="font-bold text-slate-800 dark:text-slate-100">Beta: Daily Study Quote Banner</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Shows a rotating CA exam motivation quote on the Dashboard hero.</div>
+            </div>
+            <input type="checkbox" id="devBetaQuoteChk" class="w-4 h-4 rounded text-brand-600">
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <div>
+              <div class="font-bold text-slate-800 dark:text-slate-100">Beta: High-Contrast Focus Ring Boost</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Enhances keyboard focus indicators across all interactive cards.</div>
+            </div>
+            <input type="checkbox" id="devBetaFocusRingChk" class="w-4 h-4 rounded text-brand-600">
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <div>
+              <div class="font-bold text-slate-800 dark:text-slate-100">Beta: Live Exam Urgency &amp; Daily Target Badge</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Adds a live color-coded pacing indicator to the Dashboard Exam Countdown card.</div>
+            </div>
+            <input type="checkbox" id="devBetaUrgencyChk" class="w-4 h-4 rounded text-brand-600">
+          </label>
+          <label class="flex items-center justify-between p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 cursor-pointer">
+            <div>
+              <div class="font-bold text-slate-800 dark:text-slate-100">Beta: 4-7-8 Calm Focus Breathing Cue</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Unlocks a guided breathing reset button inside the Focus Timer modal.</div>
+            </div>
+            <input type="checkbox" id="devBetaBreathingChk" class="w-4 h-4 rounded text-brand-600">
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" id="devTestChimeBtn" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <i class="fa-solid fa-bell mr-1 text-amber-500" aria-hidden="true"></i>Test Timer Chime
+          </button>
+          <button type="button" id="devRunTourBtn" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+            <i class="fa-solid fa-route mr-1 text-brand-500" aria-hidden="true"></i>Launch Tour
+          </button>
+          <button type="button" id="devSeedSampleBtn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+            <i class="fa-solid fa-database mr-1" aria-hidden="true"></i>Seed Sample Data
+          </button>
+          <button type="button" id="devClearDailyLocksBtn" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 text-xs font-semibold transition">
+            Reset Daily Pop-up Locks
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Storage Diagnostics -->
+      <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="devStorageDiagText" class="mono text-slate-600 dark:text-slate-300">Storage: -- KB</span>
+        <button type="button" id="devLockModeBtn" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 font-semibold hover:bg-rose-100 transition">
+          Hide Dev Badge
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- IN-PAGE FLOATING TOAST NOTIFICATION CONTAINER -->
   <div id="toastContainer" class="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-50 flex flex-col gap-2 pointer-events-none max-w-sm"></div>
 
@@ -2580,6 +2725,8 @@
       examDate: '2027-01-02',
       paceTargetDate: '2026-12-18',
       lastBackupDate: null,
+      devStreakOffset: 0,
+      betaFeatures: { quoteBanner: false, focusBoost: false },
       dailyTasks: 3,
       dailyHours: 4.0,
       theme: 'light',
@@ -3099,7 +3246,8 @@
       });
 
       if (activeDates.size === 0) {
-        return { current: 0, longest: 0, totalActiveDays: 0, activeDatesList: [] };
+        const devOff0 = Math.max(0, Number(appSettings.devStreakOffset) || 0);
+        return { current: devOff0, longest: devOff0, totalActiveDays: 0, activeDatesList: [] };
       }
 
       const today = new Date();
@@ -3145,9 +3293,11 @@
         prevDateObj = curObj;
       });
 
+      const devOffset = Number(appSettings.devStreakOffset) || 0;
+      const adjustedStreak = Math.max(0, currentStreak + devOffset);
       return {
-        current: currentStreak,
-        longest: Math.max(currentStreak, longestStreak),
+        current: adjustedStreak,
+        longest: Math.max(adjustedStreak, longestStreak),
         totalActiveDays: sortedDates.length,
         activeDatesList: sortedDates
       };
@@ -5839,6 +5989,12 @@
 
     // Extras Event Listeners
     document.getElementById('paceTargetDateInput').addEventListener('change', (e) => {
+      if (e.target.value === '2000-01-01') {
+        e.target.value = appSettings.paceTargetDate || addDaysToDateStr(appSettings.examDate || '2027-01-02', -15);
+        if (typeof openDeveloperModeModal === 'function') openDeveloperModeModal();
+        showToast('Developer Mode unlocked!', 'success');
+        return;
+      }
       if (e.target.value) {
         appSettings.paceTargetDate = e.target.value;
         saveState();
@@ -7060,6 +7216,7 @@
       // Global Keyboard Navigation: Escape closes ONLY the topmost active modal layer (P2-09)
       const MODAL_PRIORITY_STACK = [
         'confirmModal',
+        'developerModeModal',
         'dailyHelpModal',
         'importPreviewModal',
         'welcomeHeroModal',
@@ -7399,12 +7556,14 @@
         }, 1250);
       }
 
-      function triggerDailyStreakAnimation() {
+      function triggerDailyStreakAnimation(forceReplay = false) {
         const todayStr = getLocalDateStr();
-        try {
-          if (localStorage.getItem(DAILY_STREAK_ANIM_KEY) === todayStr) return;
-          localStorage.setItem(DAILY_STREAK_ANIM_KEY, todayStr);
-        } catch (e) {}
+        if (!forceReplay) {
+          try {
+            if (localStorage.getItem(DAILY_STREAK_ANIM_KEY) === todayStr) return;
+            localStorage.setItem(DAILY_STREAK_ANIM_KEY, todayStr);
+          } catch (e) {}
+        }
 
         const stats = calculateStatistics();
         const currentStreak = stats.streak.current || 0;
@@ -7420,12 +7579,12 @@
         } catch (_) {}
 
         // If streak was active previously and dropped to 0 on a new day, play extinguish animation
-        if (currentStreak === 0 && prevKnown.streak > 0 && prevKnown.date && prevKnown.date < todayStr) {
+        if (!forceReplay && currentStreak === 0 && prevKnown.streak > 0 && prevKnown.date && prevKnown.date < todayStr) {
           triggerStreakExtinguishAnimation(prevKnown.streak);
           return;
         }
 
-        if (currentStreak <= 0) return;
+        if (currentStreak <= 0 && !forceReplay) return;
 
         const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (prefersReduced) return;
@@ -7705,6 +7864,245 @@
           first.focus();
         }
       });
+
+
+      // Developer Mode Console Logic
+      const devModalEl = document.getElementById('developerModeModal');
+      const headerDevBtn = document.getElementById('headerDevModeBtn');
+      const BETA_QUOTES = [
+        '"Discipline is choosing between what you want now and what you want most — CA Intermediate awaits."',
+        '"Every solved illustration and revised AS/SA moves you closer to both groups."',
+        '"Consistency beats intensity: 4 focused hours daily compounds into exam-day mastery."'
+      ];
+
+      function applyBetaFeaturesUI() {
+        const bf = appSettings.betaFeatures || {};
+        const quoteEl = document.getElementById('betaMotivationQuote');
+        if (quoteEl) {
+          if (bf.quoteBanner) {
+            const idx = new Date().getDate() % BETA_QUOTES.length;
+            quoteEl.textContent = BETA_QUOTES[idx];
+            quoteEl.classList.remove('hidden');
+          } else {
+            quoteEl.classList.add('hidden');
+          }
+        }
+        document.body.classList.toggle('ring-offset-2', !!bf.focusBoost);
+        const urgBadge = document.getElementById('betaExamUrgencyBadge');
+        if (urgBadge) {
+          if (bf.urgencyBadge) {
+            const pace = calculatePaceMetrics(calculateStatistics());
+            urgBadge.textContent = `${pace.chaptersPerDay.toFixed(2)} ch/day · ${pace.tierLabel}`;
+            urgBadge.classList.remove('hidden');
+          } else {
+            urgBadge.classList.add('hidden');
+          }
+        }
+        const breathBtn = document.getElementById('betaBreathingResetBtn');
+        if (breathBtn) {
+          breathBtn.classList.toggle('hidden', !bf.breathingCue);
+        }
+      }
+      applyBetaFeaturesUI();
+
+      function refreshDevModeStats() {
+        const stats = calculateStatistics();
+        const disp = document.getElementById('devCurrentStreakDisplay');
+        const offLbl = document.getElementById('devStreakOffsetLabel');
+        if (disp) disp.textContent = `${stats.streak.current} Day${stats.streak.current === 1 ? '' : 's'}`;
+        if (offLbl) offLbl.textContent = `Offset: ${Number(appSettings.devStreakOffset) || 0}`;
+        const diagEl = document.getElementById('devStorageDiagText');
+        if (diagEl) {
+          const raw = localStorage.getItem(STORAGE_KEY_UNIFIED) || '';
+          const kb = (new Blob([raw]).size / 1024).toFixed(1);
+          diagEl.textContent = `Storage: ${kb} KB | Tasks: ${appTasks.length} | Sessions: ${appSessions.length} | Notes: ${appStandaloneNotes.length}`;
+        }
+        const bf = appSettings.betaFeatures || {};
+        const qChk = document.getElementById('devBetaQuoteChk');
+        const fChk = document.getElementById('devBetaFocusRingChk');
+        if (qChk) qChk.checked = !!bf.quoteBanner;
+        if (fChk) fChk.checked = !!bf.focusBoost;
+        const uChk = document.getElementById('devBetaUrgencyChk');
+        const bChk = document.getElementById('devBetaBreathingChk');
+        if (uChk) uChk.checked = !!bf.urgencyBadge;
+        if (bChk) bChk.checked = !!bf.breathingCue;
+      }
+
+      window.openDeveloperModeModal = function() {
+        if (headerDevBtn) {
+          headerDevBtn.classList.remove('hidden');
+          headerDevBtn.classList.add('flex');
+        }
+        refreshDevModeStats();
+        devModalEl?.classList.remove('hidden');
+      };
+
+      headerDevBtn?.addEventListener('click', () => window.openDeveloperModeModal());
+      document.getElementById('closeDevModeModalBtn')?.addEventListener('click', () => devModalEl?.classList.add('hidden'));
+      devModalEl?.addEventListener('click', (e) => {
+        if (e.target === devModalEl) devModalEl.classList.add('hidden');
+      });
+
+      document.getElementById('devStreakIncBtn')?.addEventListener('click', () => {
+        appSettings.devStreakOffset = (Number(appSettings.devStreakOffset) || 0) + 1;
+        saveState();
+        refreshAllViews('all');
+        refreshDevModeStats();
+      });
+      document.getElementById('devStreakDecBtn')?.addEventListener('click', () => {
+        appSettings.devStreakOffset = (Number(appSettings.devStreakOffset) || 0) - 1;
+        saveState();
+        refreshAllViews('all');
+        refreshDevModeStats();
+      });
+      document.getElementById('devStreakResetBtn')?.addEventListener('click', () => {
+        appSettings.devStreakOffset = 0;
+        saveState();
+        refreshAllViews('all');
+        refreshDevModeStats();
+        showToast('Streak offset reset to 0.', 'info');
+      });
+
+      document.getElementById('devAnimStreakAddBtn')?.addEventListener('click', () => {
+        devModalEl?.classList.add('hidden');
+        switchTab('dashboard');
+        setTimeout(() => triggerDailyStreakAnimation(true), 180);
+      });
+      document.getElementById('devAnimStreakFailBtn')?.addEventListener('click', () => {
+        devModalEl?.classList.add('hidden');
+        setTimeout(() => triggerStreakExtinguishAnimation(Math.max(1, calculateStatistics().streak.current || 5)), 180);
+      });
+      document.getElementById('devAnimThemeBtn')?.addEventListener('click', () => {
+        document.getElementById('themeToggleBtn')?.click();
+      });
+      document.getElementById('devAnimConfettiBtn')?.addEventListener('click', () => triggerConfettiCelebration());
+      document.getElementById('devAnimSuccessBtn')?.addEventListener('click', () => showSuccessCenterAnimation('Developer Test Success!'));
+      document.getElementById('devAnimDailyHelpBtn')?.addEventListener('click', () => {
+        devModalEl?.classList.add('hidden');
+        setTimeout(() => openDailyHelpModal(), 160);
+      });
+
+      document.getElementById('devBetaQuoteChk')?.addEventListener('change', (e) => {
+        appSettings.betaFeatures = { ...(appSettings.betaFeatures || {}), quoteBanner: e.target.checked };
+        saveState();
+        applyBetaFeaturesUI();
+        showToast(`Beta Quote Banner ${e.target.checked ? 'enabled' : 'disabled'}.`, 'info');
+      });
+      document.getElementById('devBetaFocusRingChk')?.addEventListener('change', (e) => {
+        appSettings.betaFeatures = { ...(appSettings.betaFeatures || {}), focusBoost: e.target.checked };
+        saveState();
+        applyBetaFeaturesUI();
+        showToast(`Beta Focus Ring Boost ${e.target.checked ? 'enabled' : 'disabled'}.`, 'info');
+      });
+      document.getElementById('devBetaUrgencyChk')?.addEventListener('change', (e) => {
+        appSettings.betaFeatures = { ...(appSettings.betaFeatures || {}), urgencyBadge: e.target.checked };
+        saveState();
+        applyBetaFeaturesUI();
+        showToast(`Beta Exam Urgency Badge ${e.target.checked ? 'enabled' : 'disabled'}.`, 'info');
+      });
+      document.getElementById('devBetaBreathingChk')?.addEventListener('change', (e) => {
+        appSettings.betaFeatures = { ...(appSettings.betaFeatures || {}), breathingCue: e.target.checked };
+        saveState();
+        applyBetaFeaturesUI();
+        showToast(`Beta 4-7-8 Breathing Cue ${e.target.checked ? 'enabled' : 'disabled'}.`, 'info');
+      });
+
+      let betaBreathInterval = null;
+      document.getElementById('betaBreathingResetBtn')?.addEventListener('click', () => {
+        const lbl = document.getElementById('betaBreathingLabel');
+        if (!lbl) return;
+        if (betaBreathInterval) {
+          clearInterval(betaBreathInterval);
+          betaBreathInterval = null;
+          lbl.textContent = 'Beta: Start 4-7-8 Calm Focus Reset';
+          return;
+        }
+        const phases = [
+          { text: 'Inhale slowly (4s)...', secs: 4 },
+          { text: 'Hold breath (7s)...', secs: 7 },
+          { text: 'Exhale gently (8s)...', secs: 8 }
+        ];
+        let pIdx = 0;
+        let left = phases[0].secs;
+        lbl.textContent = `${phases[0].text} (${left}s)`;
+        betaBreathInterval = setInterval(() => {
+          left--;
+          if (left <= 0) {
+            pIdx++;
+            if (pIdx >= phases.length) {
+              clearInterval(betaBreathInterval);
+              betaBreathInterval = null;
+              lbl.textContent = 'Reset Complete — Ready to Focus!';
+              setTimeout(() => { lbl.textContent = 'Beta: Start 4-7-8 Calm Focus Reset'; }, 2200);
+              return;
+            }
+            left = phases[pIdx].secs;
+          }
+          lbl.textContent = `${phases[pIdx].text} (${left}s)`;
+        }, 1000);
+      });
+
+      document.getElementById('devTestChimeBtn')?.addEventListener('click', () => {
+        playTimerFinishChime();
+        notifyPomodoroFinished('DEV');
+        showToast('Played Pomodoro finish chime!', 'info');
+      });
+      document.getElementById('devRunTourBtn')?.addEventListener('click', () => {
+        devModalEl?.classList.add('hidden');
+        document.getElementById('welcomeHeroModal')?.classList.remove('hidden');
+      });
+      document.getElementById('devSeedSampleBtn')?.addEventListener('click', () => {
+        createRecoverySnapshot('pre_dev_seed');
+        const todayStr = getLocalDateStr();
+        ['p1_ch1', 'p2_ch3', 'p3_secA_ch2', 'p4_ch2', 'p5_ch1'].forEach((chId, idx) => {
+          if (appChapters[chId]) {
+            appChapters[chId].completed = idx < 3;
+            appChapters[chId].completedDate = idx < 3 ? addDaysToDateStr(todayStr, -idx) : null;
+          }
+          appTasks.push({
+            id: 'dev_task_' + Date.now() + '_' + idx,
+            title: `Sample Study Task ${idx + 1}`,
+            subjectId: chId.split('_')[0],
+            chapterId: chId,
+            scheduledDate: addDaysToDateStr(todayStr, idx),
+            dueDate: addDaysToDateStr(todayStr, idx),
+            taskType: 'chapter_study',
+            priority: idx % 2 === 0 ? 'High' : 'Medium',
+            subtasks: [{ text: 'Read ICAI Module', done: idx < 3 }, { text: 'Solve Illustrations', done: idx < 2 }],
+            description: 'Seeded by Developer Mode.',
+            completed: idx < 2,
+            completedDate: idx < 2 ? addDaysToDateStr(todayStr, -idx) : null
+          });
+        });
+        for (let d = 0; d < 5; d++) {
+          appSessions.push({
+            id: 'dev_sess_' + Date.now() + '_' + d,
+            date: addDaysToDateStr(todayStr, -d),
+            subjectId: ['p1', 'p2', 'p3', 'p4', 'p6'][d],
+            durationMinutes: 45 + d * 15,
+            mode: 'pomodoro_completed'
+          });
+        }
+        saveState();
+        refreshAllViews('all');
+        refreshDevModeStats();
+        showToast('Seeded sample tasks, chapters & 5-day sessions!', 'success');
+      });
+      document.getElementById('devClearDailyLocksBtn')?.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(DAILY_HELP_DATE_KEY);
+          localStorage.removeItem(DAILY_STREAK_ANIM_KEY);
+          localStorage.removeItem(LAST_KNOWN_STREAK_KEY);
+        } catch (_) {}
+        showToast('Daily pop-up & streak animation locks cleared!', 'success');
+      });
+      document.getElementById('devLockModeBtn')?.addEventListener('click', () => {
+        devModalEl?.classList.add('hidden');
+        headerDevBtn?.classList.add('hidden');
+        headerDevBtn?.classList.remove('flex');
+        showToast('Developer badge hidden. Set Pace Date to 01-01-2000 to reopen.', 'info');
+      });
+
 
       // Live Exam countdown & Auto Night Mode ticker (every minute)
       setInterval(() => {
