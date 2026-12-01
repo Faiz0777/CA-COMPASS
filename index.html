@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#4f46e5">
+  <meta name="description" content="CA Inter Tracker: Offline-ready 94-chapter ICAI CA Intermediate study planner, task tracker with two-way syllabus sync, spaced-repetition revisions, analytics, and focus timer.">
+  <meta property="og:title" content="CA Inter Tracker — Study Planner & Progress Tracker">
+  <meta property="og:description" content="Plan all 6 CA Intermediate papers (94 chapters), track daily tasks, spaced revisions, and exam countdown offline in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./og-preview.png">
   <link rel="manifest" href="./manifest.json">
   <title>CA Inter Tracker — Study Planner & Progress Tracker</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
@@ -373,26 +378,26 @@
 
   <!-- TOP HEADER -->
   <header class="sticky top-0 z-30 shrink-0 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+    <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
       <!-- Mobile sidebar toggle -->
-      <button id="mobileMenuBtn" aria-label="Toggle navigation menu" class="lg:hidden p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl shrink-0">
+      <button id="mobileMenuBtn" aria-label="Toggle navigation menu" class="lg:hidden p-1.5 sm:p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
       </button>
 
       <!-- App Logo & ICAI Branding -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-indigo-500 text-white flex items-center justify-center font-extrabold text-sm sm:text-base shadow-md shadow-brand-500/20 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-indigo-500 text-white flex items-center justify-center font-extrabold text-xs sm:text-base shadow-md shadow-brand-500/20 shrink-0">
           CA
         </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight truncate">CA Inter Tracker</h1>
+        <div>
+          <h1 class="text-[13px] sm:text-base font-bold text-slate-900 dark:text-white leading-tight whitespace-nowrap">CA Inter Tracker</h1>
           <p class="hidden sm:block text-xs text-slate-500 dark:text-slate-400 truncate">Study Planner & Progress Tracker</p>
         </div>
       </div>
     </div>
 
     <!-- Exam Countdown Widget & Quick Actions -->
-    <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+    <div class="flex items-center gap-1 sm:gap-3 shrink-0">
       <!-- Target Exam Countdown Chip (Default: 2 Jan 2027) -->
       <div id="examCountdownHeader" class="hidden md:flex items-center gap-2 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 px-3 py-1.5 rounded-xl text-xs">
         <span class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></span>
@@ -414,9 +419,10 @@
       </button>
 
       <!-- Quick Add Task Button -->
-      <button id="headerAddTaskBtn" class="flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-2 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition min-h-[36px]">
+      <button id="headerAddTaskBtn" class="flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition min-h-[36px]">
         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-        <span>New Task</span>
+        <span class="hidden sm:inline">New Task</span>
+        <span class="sm:hidden">Task</span>
       </button>
 
       <!-- Dark Mode Toggle -->
@@ -763,7 +769,8 @@
           </div>
 
           <!-- REQUIRED STUDY PACE CARD -->
-          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-start sm:items-center gap-3.5">
               <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
@@ -785,6 +792,8 @@
                 Adjust Date
               </button>
             </div>
+          </div>
+          <div id="dashPaceInfeasibleWarning" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-xs text-rose-800 dark:text-rose-200 space-y-1.5"></div>
           </div>
 
           <!-- SUBJECT-WISE BARS + TODAY'S TASKS & UPCOMING DEADLINES -->
@@ -879,6 +888,7 @@
                   <li><button type="button" id="openSpecialThanksBtn" class="hover:text-[#1d1d1f] dark:hover:text-white hover:underline underline-offset-2 transition text-left">Special Thanks</button></li>
                   <li><button type="button" id="openPrivacyPolicyBtn" class="hover:text-[#1d1d1f] dark:hover:text-white hover:underline underline-offset-2 transition text-left">Privacy Policy</button></li>
                   <li><button type="button" id="footerStartTourBtn" class="hover:text-[#1d1d1f] dark:hover:text-white hover:underline underline-offset-2 transition text-left">Interactive Tour</button></li>
+                  <li><a id="shareWhatsAppBtn" href="https://wa.me/?text=Check%20out%20CA%20Inter%20Tracker%20%E2%80%94%20an%20offline-ready%2094-chapter%20ICAI%20CA%20Intermediate%20study%20planner%2C%20task%20tracker%2C%20and%20revision%20scheduler%3A%20https%3A%2F%2Fcaintertracker.vercel.app" target="_blank" rel="noopener noreferrer" class="hover:text-[#1d1d1f] dark:hover:text-white hover:underline underline-offset-2 transition text-left">Share on WhatsApp</a></li>
                 </ul>
               </div>
             </div>
@@ -1457,14 +1467,14 @@
               </div>
             </button>
 
-            <!-- Last Tile: Coming Soon -->
-            <button type="button" id="extrasComingSoonBtn" class="aspect-square bg-gradient-to-br from-slate-50 to-indigo-50/60 dark:from-slate-800 dark:to-indigo-950/30 hover:border-brand-400 border border-dashed border-slate-300 dark:border-slate-600 rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center text-center gap-2 shadow-sm transition group">
-              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white dark:bg-slate-700 text-brand-500 flex items-center justify-center text-2xl shadow-sm"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></div>
+            <!-- Last Tile: Share on WhatsApp -->
+            <a id="extrasShareWhatsAppBtn" href="https://wa.me/?text=Check%20out%20CA%20Inter%20Tracker%20%E2%80%94%20an%20offline-ready%2094-chapter%20ICAI%20CA%20Intermediate%20study%20planner%2C%20task%20tracker%2C%20and%20revision%20scheduler%3A%20https%3A%2F%2Fcaintertracker.vercel.app" target="_blank" rel="noopener noreferrer" class="aspect-square bg-white dark:bg-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500 border border-slate-200 dark:border-slate-700 rounded-3xl p-3.5 sm:p-5 flex flex-col items-center justify-center text-center gap-2 shadow-sm hover:shadow-md transition group">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl group-hover:scale-110 transition"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></div>
               <div>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 leading-tight">Coming Soon</h3>
-                <span class="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300">Tap Me!</span>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-tight">Share Tracker</h3>
+                <span class="inline-block mt-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">WhatsApp</span>
               </div>
-            </button>
+            </a>
 
           </div>
 
@@ -1712,6 +1722,7 @@
                 </div>
               </div>
             </div>
+            <div id="extrasPaceInfeasibleWarning" class="hidden p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 text-xs text-rose-800 dark:text-rose-200 space-y-1.5"></div>
           </div>
 
           <!-- B. SPACED-REPETITION REVISION SCHEDULE -->
@@ -2528,7 +2539,7 @@
       </div>
 
       <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700">
-        <span class="text-[11px] text-slate-400">Shown once per day on first visit</span>
+        <span class="text-[11px] text-slate-400">Quick-start assistant for returning users</span>
         <button type="button" id="dismissDailyHelpBtn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
           I'm good, thanks
         </button>
@@ -2726,6 +2737,7 @@
       paceTargetDate: '2026-12-18',
       lastBackupDate: null,
       devStreakOffset: 0,
+      devStreakDates: [],
       betaFeatures: { quoteBanner: false, focusBoost: false },
       dailyTasks: 3,
       dailyHours: 4.0,
@@ -3244,10 +3256,14 @@
       Object.values(appChapters).forEach(c => {
         if (c.completed && c.completedDate) activeDates.add(c.completedDate);
       });
+      if (Array.isArray(appSettings.devStreakDates)) {
+        appSettings.devStreakDates.forEach(d => {
+          if (isValidDateStr(d)) activeDates.add(d);
+        });
+      }
 
       if (activeDates.size === 0) {
-        const devOff0 = Math.max(0, Number(appSettings.devStreakOffset) || 0);
-        return { current: devOff0, longest: devOff0, totalActiveDays: 0, activeDatesList: [] };
+        return { current: 0, longest: 0, totalActiveDays: 0, activeDatesList: [] };
       }
 
       const today = new Date();
@@ -3293,11 +3309,9 @@
         prevDateObj = curObj;
       });
 
-      const devOffset = Number(appSettings.devStreakOffset) || 0;
-      const adjustedStreak = Math.max(0, currentStreak + devOffset);
       return {
-        current: adjustedStreak,
-        longest: Math.max(adjustedStreak, longestStreak),
+        current: currentStreak,
+        longest: Math.max(currentStreak, longestStreak),
         totalActiveDays: sortedDates.length,
         activeDatesList: sortedDates
       };
@@ -3529,20 +3543,32 @@
       const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
       const pending = stats.pendingChapters;
 
+      const lowWeightPending = [];
+      const highWeightPending = [];
+      SYLLABUS.forEach(subj => {
+        subj.chapters.forEach(ch => {
+          if (!appChapters[ch.id] || !appChapters[ch.id].completed) {
+            if (ch.weightage === 'Low') lowWeightPending.push({ code: subj.code, name: ch.name });
+            else if (ch.weightage === 'High') highWeightPending.push({ code: subj.code, name: ch.name });
+          }
+        });
+      });
+
       if (pending === 0) {
-        return { targetStr, diffDays, pending, perDay: '0.00', perWeek: '0.0', label: 'Syllabus Completed!', tone: 'emerald' };
+        return { targetStr, diffDays, pending, perDay: '0.00', perWeek: '0.0', label: 'Syllabus Completed!', tone: 'emerald', isInfeasible: false, deprioritizeList: [], prioritizeList: [] };
       }
       if (diffDays <= 0) {
-        return { targetStr, diffDays: 0, pending, perDay: String(pending), perWeek: String(pending), label: 'Target Date Reached', tone: 'rose' };
+        return { targetStr, diffDays: 0, pending, perDay: String(pending), perWeek: String(pending), label: 'Target Date Reached', tone: 'rose', isInfeasible: true, deprioritizeList: lowWeightPending.slice(0, 5), prioritizeList: highWeightPending.slice(0, 6) };
       }
       const perDayNum = pending / diffDays;
       const perWeekNum = perDayNum * 7;
+      const isInfeasible = perDayNum > 3;
       let label = 'Comfortable Pace';
       let tone = 'emerald';
       if (perDayNum > 3) {
         label = 'Intensive Pace';
         tone = 'rose';
-      } else if (perDayNum > 1.5) {
+      }  else if (perDayNum > 1.5) {
         label = 'Focused Pace';
         tone = 'amber';
       }
@@ -3553,7 +3579,10 @@
         perDay: perDayNum.toFixed(2),
         perWeek: perWeekNum.toFixed(1),
         label,
-        tone
+        tone,
+        isInfeasible,
+        deprioritizeList: isInfeasible ? lowWeightPending.slice(0, 5) : [],
+        prioritizeList: isInfeasible ? highWeightPending.slice(0, 6) : []
       };
     }
 
@@ -3575,6 +3604,81 @@
         pace.tone === 'amber' ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' :
         'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
       }`;
+
+      const dashWarnEl = document.getElementById('dashPaceInfeasibleWarning');
+      const extrasWarnEl = document.getElementById('extrasPaceInfeasibleWarning');
+
+      if (pace.isInfeasible) {
+        const realisticDays = Math.ceil(pace.pending / 3);
+        const realisticDate = addDaysToDateStr(getLocalDateStr(), realisticDays);
+        const dailyHrs = Number(appSettings.dailyHours) || 4;
+        const estHrsNeeded = (Number(pace.perDay) * 1.8).toFixed(1);
+
+        if (dashWarnEl) {
+          dashWarnEl.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="font-semibold flex items-center gap-1.5">
+                <i class="fa-solid fa-triangle-exclamation text-rose-600 dark:text-rose-400 shrink-0" aria-hidden="true"></i>
+                <span>Infeasible Pace Alert: <strong>${escapeHTML(pace.perDay)} ch/day</strong> exceeds a realistic 3 ch/day target.</span>
+              </div>
+              <button type="button" id="dashViewPaceAnalysisBtn" class="text-[11px] font-bold text-rose-700 dark:text-rose-300 hover:underline whitespace-nowrap text-left sm:text-right shrink-0">
+                View Detailed Analysis &rarr;
+              </button>
+            </div>
+          `;
+          dashWarnEl.classList.remove('hidden');
+          dashWarnEl.querySelector('#dashViewPaceAnalysisBtn')?.addEventListener('click', () => {
+            switchTab('extras');
+            if (typeof openExtrasTool === 'function') openExtrasTool('pace');
+            setTimeout(() => spotlightElement('extrasPaceInfeasibleWarning', 3200), 220);
+          });
+        }
+
+        if (extrasWarnEl) {
+          extrasWarnEl.innerHTML = `
+            <div class="font-bold flex items-center gap-1.5 text-sm">
+              <i class="fa-solid fa-triangle-exclamation text-rose-600 dark:text-rose-400" aria-hidden="true"></i>
+              <span>Detailed Infeasible-Pace Analysis</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
+              <div class="p-2.5 rounded-lg bg-white/70 dark:bg-slate-900/50 border border-rose-200/70 dark:border-rose-800/50">
+                <span class="text-slate-500 dark:text-slate-400 block">Required vs Realistic</span>
+                <strong class="mono text-rose-700 dark:text-rose-300">${escapeHTML(pace.perDay)} ch/day</strong> vs <strong>3.00 max</strong>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white/70 dark:bg-slate-900/50 border border-rose-200/70 dark:border-rose-800/50">
+                <span class="text-slate-500 dark:text-slate-400 block">Est. Daily Effort</span>
+                <strong class="mono text-rose-700 dark:text-rose-300">~${estHrsNeeded} hrs/day</strong> (Goal: ${dailyHrs}h)
+              </div>
+              <div class="p-2.5 rounded-lg bg-white/70 dark:bg-slate-900/50 border border-rose-200/70 dark:border-rose-800/50">
+                <span class="text-slate-500 dark:text-slate-400 block">Realistic Finish Date</span>
+                <strong class="mono text-emerald-700 dark:text-emerald-300">${escapeHTML(realisticDate)}</strong> (${realisticDays}d)
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+              ${pace.prioritizeList && pace.prioritizeList.length > 0 ? `
+                <div class="p-2.5 rounded-lg bg-white/75 dark:bg-slate-900/50 border border-emerald-200/80 dark:border-emerald-800/50">
+                  <div class="font-bold text-[11px] text-emerald-800 dark:text-emerald-300 mb-1">High-Weightage Chapters to Prioritize First:</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700 dark:text-slate-200">
+                    ${pace.prioritizeList.map(x => `<li><strong>${escapeHTML(x.code)}</strong> — ${escapeHTML(x.name)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+              ${pace.deprioritizeList.length > 0 ? `
+                <div class="p-2.5 rounded-lg bg-white/75 dark:bg-slate-900/50 border border-rose-200/80 dark:border-rose-800/50">
+                  <div class="font-bold text-[11px] text-rose-800 dark:text-rose-300 mb-1">Low-Weightage Chapters to Deprioritize / Defer:</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700 dark:text-slate-200">
+                    ${pace.deprioritizeList.map(x => `<li><strong>${escapeHTML(x.code)}</strong> — ${escapeHTML(x.name)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : '<div class="p-2.5 rounded-lg bg-white/75 dark:bg-slate-900/50 border border-rose-200/80 dark:border-rose-800/50 text-[11px]">No Low-weightage chapters remain — extend your target date to keep retention high.</div>'}
+            </div>
+          `;
+          extrasWarnEl.classList.remove('hidden');
+        }
+      } else {
+        if (dashWarnEl) dashWarnEl.classList.add('hidden');
+        if (extrasWarnEl) extrasWarnEl.classList.add('hidden');
+      }
     }
 
     // --- EXAM COUNTDOWN ---
@@ -4751,16 +4855,23 @@
         subj.chapters.forEach(ch => {
           const chState = appChapters[ch.id];
           if (!chState || !chState.completed) {
-            const alreadyPendingTask = appTasks.some(t => !t.completed && t.chapterId === ch.id);
-            const weightScore = ch.weightage === 'High' ? 40 : (ch.weightage === 'Medium' ? 20 : 5);
+            const linkedPending = appTasks.find(t => !t.completed && t.chapterId === ch.id);
+            const alreadyPendingTask = !!linkedPending;
+            const isOverdueTask = linkedPending && linkedPending.dueDate < todayStr;
+            const isBookmarked = !!(chState && chState.isBookmarked);
+            const weightScore = ch.weightage === 'High' ? 45 : (ch.weightage === 'Medium' ? 22 : 5);
             const subjUrgency = (6 - sIdx) * 10;
-            const taskBonus = alreadyPendingTask ? -15 : 10;
+            const taskBonus = isOverdueTask ? 30 : (alreadyPendingTask ? 12 : 8);
+            const bookmarkBonus = isBookmarked ? 14 : 0;
             picks.push({
               type: 'CHAPTER',
-              score: weightScore + subjUrgency + taskBonus,
+              score: weightScore + subjUrgency + taskBonus + bookmarkBonus,
               subj,
               ch,
-              reason: `${subj.code} (${sPct}%) • ${ch.weightage} Priority`,
+              weightage: ch.weightage || 'Medium',
+              isBookmarked,
+              isOverdueTask,
+              reason: `${subj.code} (${sPct}%) • ${ch.weightage || 'Medium'} Weightage`,
               alreadyScheduled: alreadyPendingTask
             });
           }
@@ -4794,9 +4905,18 @@
             setChapterRevisionStatus(pick.ch.id, pick.info.nextStage);
           });
         } else {
+          const wTone = pick.weightage === 'High'
+            ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+            : pick.weightage === 'Medium'
+            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+            : 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300';
           card.innerHTML = `
             <div>
-              <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 mb-2">${pick.reason}</span>
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full ${wTone}">${escapeHTML(pick.weightage)} Weightage</span>
+                ${pick.isBookmarked ? '<span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300"><i class="fa-solid fa-star mr-1"></i>Starred</span>' : ''}
+                ${pick.isOverdueTask ? '<span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-500 text-white">Task Overdue</span>' : ''}
+              </div>
               <h4 class="font-bold text-slate-900 dark:text-white leading-snug">${pick.ch.name}</h4>
               <p class="text-[11px] text-slate-500 dark:text-slate-500 dark:text-slate-400 mt-1">${pick.subj.name}</p>
             </div>
@@ -6179,14 +6299,6 @@
       switchTab('settings');
     });
 
-    document.getElementById('extrasComingSoonBtn').addEventListener('click', (e) => {
-      const btn = e.currentTarget;
-      btn.classList.remove('animate-coming-soon');
-      void btn.offsetWidth; // trigger reflow
-      btn.classList.add('animate-coming-soon');
-      triggerConfettiCelebration();
-      showToast('More smart CA Intermediate tools coming soon!', 'info');
-    });
 
     // Study Plan Import (Excel / CSV) & Progress Review
     function parseStudyPlanDate(rawVal) {
@@ -7513,14 +7625,14 @@
 
 
       // Daily "How can I help you today?" Pop-up (once per local calendar day) + Streak Ignite Animation
-      const DAILY_HELP_DATE_KEY = 'ca_inter_daily_assistant_date_v1';
+      const DAILY_HELP_DATE_KEY = 'ca_inter_daily_assistant_seen_v1';
       const DAILY_STREAK_ANIM_KEY = 'ca_inter_daily_streak_anim_date_v1';
       const dailyHelpModalEl = document.getElementById('dailyHelpModal');
       const dailyHelpCardEl = document.getElementById('dailyHelpCard');
       let pendingStreakAfterHelp = false;
 
       function markDailyHelpSeenToday() {
-        try { localStorage.setItem(DAILY_HELP_DATE_KEY, getLocalDateStr()); } catch (e) {}
+        try { localStorage.setItem(DAILY_HELP_DATE_KEY, 'true'); } catch (e) {}
       }
 
       const LAST_KNOWN_STREAK_KEY = 'ca_inter_last_known_streak_v1';
@@ -7731,14 +7843,19 @@
 
       try {
         const isFirstTimeTourPending = !localStorage.getItem(TOUR_STORAGE_KEY);
-        const lastDailyHelpDate = localStorage.getItem(DAILY_HELP_DATE_KEY);
-        const todayDateStr = getLocalDateStr();
-        if (!isFirstTimeTourPending && lastDailyHelpDate !== todayDateStr) {
+        const hasSeenReturningHelp = localStorage.getItem(DAILY_HELP_DATE_KEY) === 'true';
+        if (!isFirstTimeTourPending && !hasSeenReturningHelp) {
           setTimeout(() => {
             if (document.getElementById('welcomeHeroModal')?.classList.contains('hidden')) {
               openDailyHelpModal();
             }
           }, 420);
+        } else if (!isFirstTimeTourPending && hasSeenReturningHelp) {
+          setTimeout(() => {
+            if (document.getElementById('welcomeHeroModal')?.classList.contains('hidden')) {
+              triggerDailyStreakAnimation();
+            }
+          }, 450);
         }
       } catch (e) {}
 
@@ -7910,7 +8027,8 @@
         const disp = document.getElementById('devCurrentStreakDisplay');
         const offLbl = document.getElementById('devStreakOffsetLabel');
         if (disp) disp.textContent = `${stats.streak.current} Day${stats.streak.current === 1 ? '' : 's'}`;
-        if (offLbl) offLbl.textContent = `Offset: ${Number(appSettings.devStreakOffset) || 0}`;
+        const devDaysLen = Array.isArray(appSettings.devStreakDates) ? appSettings.devStreakDates.length : 0;
+        if (offLbl) offLbl.textContent = `Dev Days: +${devDaysLen}`;
         const diagEl = document.getElementById('devStorageDiagText');
         if (diagEl) {
           const raw = localStorage.getItem(STORAGE_KEY_UNIFIED) || '';
@@ -7944,23 +8062,40 @@
       });
 
       document.getElementById('devStreakIncBtn')?.addEventListener('click', () => {
-        appSettings.devStreakOffset = (Number(appSettings.devStreakOffset) || 0) + 1;
+        if (!Array.isArray(appSettings.devStreakDates)) appSettings.devStreakDates = [];
+        const stats = calculateStatistics();
+        const cur = stats.streak.current || 0;
+        // Find the next preceding calendar day not yet in activeDates (starting from yesterday so today's task increments it!)
+        const activeSet = new Set(stats.streak.activeDatesList || []);
+        const todayStr = getLocalDateStr();
+        let probe = addDaysToDateStr(todayStr, -1);
+        for (let guard = 0; guard < 1000; guard++) {
+          if (!activeSet.has(probe)) break;
+          probe = addDaysToDateStr(probe, -1);
+        }
+        appSettings.devStreakDates.push(probe);
+        appSettings.devStreakOffset = appSettings.devStreakDates.length;
         saveState();
         refreshAllViews('all');
         refreshDevModeStats();
       });
       document.getElementById('devStreakDecBtn')?.addEventListener('click', () => {
-        appSettings.devStreakOffset = (Number(appSettings.devStreakOffset) || 0) - 1;
+        if (!Array.isArray(appSettings.devStreakDates)) appSettings.devStreakDates = [];
+        if (appSettings.devStreakDates.length > 0) {
+          appSettings.devStreakDates.pop();
+        }
+        appSettings.devStreakOffset = appSettings.devStreakDates.length;
         saveState();
         refreshAllViews('all');
         refreshDevModeStats();
       });
       document.getElementById('devStreakResetBtn')?.addEventListener('click', () => {
         appSettings.devStreakOffset = 0;
+        appSettings.devStreakDates = [];
         saveState();
         refreshAllViews('all');
         refreshDevModeStats();
-        showToast('Streak offset reset to 0.', 'info');
+        showToast('Developer streak days cleared.', 'info');
       });
 
       document.getElementById('devAnimStreakAddBtn')?.addEventListener('click', () => {
@@ -8102,6 +8237,7 @@
         headerDevBtn?.classList.remove('flex');
         showToast('Developer badge hidden. Set Pace Date to 01-01-2000 to reopen.', 'info');
       });
+
 
 
       // Live Exam countdown & Auto Night Mode ticker (every minute)
