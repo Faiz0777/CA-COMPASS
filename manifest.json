@@ -1,0 +1,13 @@
+{
+  "name": "CA Compass — Foundation, Intermediate & Final",
+  "short_name": "CA Compass",
+  "description": "Offline-ready ICAI CA Foundation, Intermediate & Final study planner, task tracker, analytics, and focus timer.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "./assets/icons/favicon-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "./assets/icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
